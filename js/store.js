@@ -7,13 +7,13 @@
 const CHECKOUT_URL = "https://saunahatcanada-checkout.thefulltimehobby.workers.dev/checkout";
 
 const PRODUCTS = {
-  bucket: { name: "Bucket Sauna Hat", price: 2999, shipping: 1999, img: "img/free-sauna-hat.jpg" },
+  bucket: { name: "Bucket Sauna Hat", price: 2999, shipping: 1999, img: "img/bucket-sauna-hat-white.jpg" },
   belltop: { name: "Belltop 100% Wool Sauna Hat", price: 2299, shipping: 1999, img: "img/belltop-100-wool-sauna-hat-1.png" },
   merino: { name: "100% Merino Wool Sauna Hat", price: 3999, shipping: 1999, img: "img/100-merino-wool-sauna-hats-1.png" },
-  embroidered: { name: "Embroidered Bucket Sauna Hat", price: 3200, shipping: 1999, img: "img/embroidered-bucket-sauna-hat-1.jpg" },
+  embroidered: { name: "Embroidered Bucket Sauna Hat", price: 3200, shipping: 1999, img: "img/embroidered-bucket-sauna-hat-white.jpg" },
   noggin: { name: "Nordic Noggin Classic", price: 10000, shipping: 1999, alwaysShip: true, img: "img/nordic-noggin-glacier.jpg",
     imgs: {"Glacier": "img/nordic-noggin-glacier.jpg", "Warm Wool": "img/nordic-noggin-warm-wool.jpg", "Cedar": "img/nordic-noggin-cedar.jpg", "Nordic Moss": "img/nordic-noggin-nordic-moss.jpg", "Midnight Black": "img/nordic-noggin-midnight-black.jpg", "Stone": "img/nordic-noggin-stone.jpg", "Cranberry": "img/nordic-noggin-cranberry.jpg", "Pumpkin Spice": "img/nordic-noggin-pumpkin-spice.jpg", "Espresso": "img/nordic-noggin-espresso.jpg", "Forest Fir": "img/nordic-noggin-forest-fir.jpg"} }, // made to order by nordicnoggin.ca
-  xmas: { name: "FREE Christmas Hat (Grey Bucket)", price: 0, shipping: 1999, img: "img/free-sauna-hat.jpg", xmas: true },
+  xmas: { name: "FREE Christmas Hat (Grey Bucket)", price: 0, shipping: 1999, img: "img/bucket-sauna-hat-white.jpg", xmas: true },
 };
 /* Sold-out colours: hidden from the cart and unselectable on the shop */
 const SOLD_OUT = {};
