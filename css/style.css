@@ -320,3 +320,6 @@ footer a:hover { color: var(--wood); }
 .restock-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .restock-imgs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); background: #fff; }
 @media (max-width: 800px) { .restock-in { grid-template-columns: 1fr; gap: 26px; } }
+.size-pick { font-size: .85rem; color: var(--char-soft); margin-bottom: 12px; }
+.size-pick select { margin-left: 6px; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(43,36,25,.2); background: #fff; font: 500 .85rem var(--font-body); }
+#nordic-noggin { scroll-margin-top: 80px; }

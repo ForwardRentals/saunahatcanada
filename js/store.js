@@ -11,6 +11,8 @@ const PRODUCTS = {
   belltop: { name: "Belltop 100% Wool Sauna Hat", price: 2299, shipping: 1999, img: "img/belltop-100-wool-sauna-hat-1.png" },
   merino: { name: "100% Merino Wool Sauna Hat", price: 3999, shipping: 1999, img: "img/100-merino-wool-sauna-hats-1.png" },
   embroidered: { name: "Embroidered Bucket Sauna Hat", price: 3200, shipping: 1999, img: "img/embroidered-bucket-sauna-hat-1.jpg" },
+  noggin: { name: "Nordic Noggin Classic", price: 10000, shipping: 1999, alwaysShip: true, img: "img/nordic-noggin-glacier.jpg",
+    imgs: {"Glacier": "img/nordic-noggin-glacier.jpg", "Warm Wool": "img/nordic-noggin-warm-wool.jpg", "Cedar": "img/nordic-noggin-cedar.jpg", "Nordic Moss": "img/nordic-noggin-nordic-moss.jpg", "Midnight Black": "img/nordic-noggin-midnight-black.jpg", "Stone": "img/nordic-noggin-stone.jpg", "Cranberry": "img/nordic-noggin-cranberry.jpg", "Pumpkin Spice": "img/nordic-noggin-pumpkin-spice.jpg", "Espresso": "img/nordic-noggin-espresso.jpg", "Forest Fir": "img/nordic-noggin-forest-fir.jpg"} }, // made to order by nordicnoggin.ca
   xmas: { name: "FREE Christmas Hat (Grey Bucket)", price: 0, shipping: 1999, img: "img/free-sauna-hat.jpg", xmas: true },
 };
 /* Sold-out colours: hidden from the cart and unselectable on the shop */
@@ -63,7 +65,8 @@ function setQty(i, qty) {
 /* Buy buttons on product cards */
 function buy(id) {
   const colorEl = document.querySelector(`[data-color-for="${id}"]`);
-  addToCart(id, colorEl ? colorEl.textContent : "Grey");
+  const sizeEl = document.querySelector(`[data-size-for="${id}"]`);
+  addToCart(id, (colorEl ? colorEl.textContent : "Grey") + (sizeEl ? ` / ${sizeEl.value}` : ""));
 }
 
 function addXmas(btn) {
@@ -77,18 +80,22 @@ function estimate(cart) {
   let regularShip = 0;
   let xmas = 0;
   let xmasShip = 0;
+  let other = 0;
   for (const l of cart) {
     const p = PRODUCTS[l.id];
     if (p.xmas) {
       xmas += l.qty;
       xmasShip += p.shipping * l.qty;
+    } else if (p.alwaysShip) {
+      other += p.price * l.qty;
+      xmasShip += p.shipping * l.qty; // never free, doesn't count toward the threshold
     } else {
       regular += p.price * l.qty;
       regularShip += p.shipping * l.qty;
     }
   }
   const ship = xmasShip + (regular >= SHIP.freeOver ? 0 : regularShip);
-  return { regular, xmas, ship };
+  return { regular, other, xmas, ship };
 }
 
 function buildCartUI() {
@@ -145,7 +152,7 @@ function renderCart() {
       const p = PRODUCTS[l.id];
       const unit = p.xmas ? '<span class="sale">FREE*</span>' : money(p.price);
       return `<div class="cart-line">
-        <img src="${p.img}" alt="">
+        <img src="${(p.imgs && p.imgs[l.color.split(" / ")[0]]) || p.img}" alt="">
         <div>
           <div class="cl-name">${p.name}</div>
           <div class="cl-meta">${p.xmas ? "Grey" : l.color} · ${unit} + ${money(p.shipping)} shipping</div>
@@ -160,12 +167,13 @@ function renderCart() {
 
   const e = estimate(cart);
   foot.innerHTML = `
-    <div class="cart-row"><span>Hats</span><span>${money(e.regular)}${e.xmas ? ` + ${e.xmas} free` : ""}</span></div>
+    <div class="cart-row"><span>Hats</span><span>${money(e.regular + e.other)}${e.xmas ? ` + ${e.xmas} free` : ""}</span></div>
     <div class="cart-row"><span>Shipping</span><span>${e.ship ? money(e.ship) : "Free"}</span></div>
-    <div class="cart-row total"><span>Total</span><span>${money(e.regular + e.ship)} CAD</span></div>
+    <div class="cart-row total"><span>Total</span><span>${money(e.regular + e.other + e.ship)} CAD</span></div>
     ${e.xmas ? '<p class="cart-note">*Free hats pay their own shipping ($19.99 each).</p>' : ""}
     ${e.regular && e.regular < SHIP.freeOver ? `<p class="cart-note">Add ${money(SHIP.freeOver - e.regular)} more for free shipping.</p>` : ""}
-    <p class="cart-note">New stock arrives by January 5 and ships right after, so orders won't arrive before Christmas.</p>
+    ${cart.some((l) => l.id !== "noggin") ? `<p class="cart-note">New stock arrives by January 5 and ships right after, so orders won't arrive before Christmas.</p>` : ""}
+    ${e.other ? `<p class="cart-note">Nordic Noggin hats are made to order in Vancouver, BC. Orders placed now ship in January, after Christmas. They always ship at $19.99 each.</p>` : ""}
     <p class="cart-note">Secure checkout by Stripe, through our partner <a href="https://rentedlocal.com" target="_blank" rel="noopener">Rented Local</a> — you'll see "Rented Local" on the payment page and your card statement.</p>
     <button class="btn cart-checkout" data-act="checkout">Checkout</button>`;
 }
@@ -212,7 +220,7 @@ function emailOrder(cart) {
   const list = cart.map((l) => `- ${l.qty} x ${PRODUCTS[l.id].name} (${l.color})`).join("\n");
   const subject = encodeURIComponent("Order from saunahatcanada.com");
   const body = encodeURIComponent(
-    `Hi! I'd like to order:\n${list}\n\nEstimated total: ${money(e.regular + e.ship)} CAD incl. shipping\n\nName:\nShipping address:\n\nThanks!`
+    `Hi! I'd like to order:\n${list}\n\nEstimated total: ${money(e.regular + e.other + e.ship)} CAD incl. shipping\n\nName:\nShipping address:\n\nThanks!`
   );
   window.location.href = `mailto:${ORDER_EMAIL}?subject=${subject}&body=${body}`;
 }
