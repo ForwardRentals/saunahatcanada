@@ -172,8 +172,8 @@ function renderCart() {
     <div class="cart-row total"><span>Total</span><span>${money(e.regular + e.other + e.ship)} CAD</span></div>
     ${e.xmas ? '<p class="cart-note">*Free hats pay their own shipping ($19.99 each).</p>' : ""}
     ${e.regular && e.regular < SHIP.freeOver ? `<p class="cart-note">Add ${money(SHIP.freeOver - e.regular)} more for free shipping.</p>` : ""}
-    <p class="cart-note">Sauna hats take about 2 weeks to arrive, so they won't make it for Christmas.</p>
-    ${e.other ? `<p class="cart-note">Nordic Noggin hats are made to order in Vancouver, BC, and always ship at $19.99 each.</p>` : ""}
+    ${e.regular || e.xmas ? `<p class="cart-note">${e.other ? "Our other hats" : "Sauna hats"} take about 2 weeks to arrive, so they won't make it for Christmas.</p>` : ""}
+    ${e.other ? `<p class="cart-note">Nordic Noggin hats are made to order in Vancouver, BC, and always ship at $19.99 each. The workshop is closed December 20 to January 1, so they ship in January.</p>` : ""}
     <p class="cart-note">Secure checkout by Stripe, through our partner <a href="https://rentedlocal.com" target="_blank" rel="noopener">Rented Local</a> — you'll see "Rented Local" on the payment page and your card statement.</p>
     <button class="btn cart-checkout" data-act="checkout">Checkout</button>`;
 }
