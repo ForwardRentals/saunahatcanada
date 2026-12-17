@@ -14,7 +14,7 @@ const PRODUCTS = {
   xmas: { name: "FREE Christmas Hat (Grey Bucket)", price: 0, shipping: 1999, img: "img/free-sauna-hat.jpg", xmas: true },
 };
 /* Sold-out colours: hidden from the cart and unselectable on the shop */
-const SOLD_OUT = { belltop: ["Charcoal Leaf", "Stone"], merino: ["Forest", "Royal Blue", "Moss", "Mustard", "Natural White"] };
+const SOLD_OUT = {};
 const SHIP = { xmasMax: 5, freeOver: 7500 }; // free hats always pay their shipping
 
 const ORDER_EMAIL = "saunahatscanada@gmail.com";
@@ -163,8 +163,9 @@ function renderCart() {
     <div class="cart-row"><span>Hats</span><span>${money(e.regular)}${e.xmas ? ` + ${e.xmas} free` : ""}</span></div>
     <div class="cart-row"><span>Shipping</span><span>${e.ship ? money(e.ship) : "Free"}</span></div>
     <div class="cart-row total"><span>Total</span><span>${money(e.regular + e.ship)} CAD</span></div>
-    ${e.xmas ? '<p class="cart-note">*Free hats ship the first week of December and pay their own shipping ($19.99 each).</p>' : ""}
+    ${e.xmas ? '<p class="cart-note">*Free hats pay their own shipping ($19.99 each).</p>' : ""}
     ${e.regular && e.regular < SHIP.freeOver ? `<p class="cart-note">Add ${money(SHIP.freeOver - e.regular)} more for free shipping.</p>` : ""}
+    <p class="cart-note">New stock arrives by January 5 and ships right after, so orders won't arrive before Christmas.</p>
     <p class="cart-note">Secure checkout by Stripe, through our partner <a href="https://rentedlocal.com" target="_blank" rel="noopener">Rented Local</a> — you'll see "Rented Local" on the payment page and your card statement.</p>
     <button class="btn cart-checkout" data-act="checkout">Checkout</button>`;
 }

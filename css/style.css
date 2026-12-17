@@ -310,3 +310,13 @@ footer a:hover { color: var(--wood); }
 .xmas-claim select { padding: 12px 16px; border-radius: 999px; border: none; font: 600 .95rem var(--font-body); }
 @media (max-width: 860px) { .cart-btn { margin-left: auto; margin-right: 12px; } }
 .ship-note { font-size: .78rem; color: var(--char-soft); margin: -4px 0 12px; }
+
+/* Back-in-stock banner (homepage) */
+.restock { background: var(--cream-2); padding: 48px 0; }
+.restock-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+.restock-tag { display: inline-block; background: var(--berry); color: #fff; font-weight: 700; padding: 6px 16px; border-radius: 999px; margin-bottom: 14px; }
+.restock h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 12px; }
+.restock p { color: var(--char-soft); margin-bottom: 22px; max-width: 48ch; }
+.restock-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.restock-imgs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); background: #fff; }
+@media (max-width: 800px) { .restock-in { grid-template-columns: 1fr; gap: 26px; } }
