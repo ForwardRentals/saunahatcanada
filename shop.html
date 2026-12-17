@@ -47,13 +47,50 @@
 
 <div class="page-hero">
   <h1>The Shop</h1>
-  <p>Every hat is thick felted wool, built for years of steam. One-size roomy adult fit. Free Canada-wide shipping on orders over $75 — grab two and you're there.</p>
+  <p>Every hat is thick felted wool, built for years of steam. Most are a roomy one-size adult fit, and Nordic Noggins come in S, M and L. Free Canada-wide shipping on orders over $75 — grab two and you're there.</p>
 </div>
 
 <section>
   <div class="wrap">
-    <div class="notice" style="margin-bottom:28px">🎉 <b>Everything is back in stock.</b> <strong>Sauna hats are arriving in January, not before Christmas.</strong><br><b>Who makes our hats?</b> They're handmade, but not by us at home. We work with suppliers from around the world, including some makers here in Canada.</div>
+    <div class="notice" style="margin-bottom:28px">🎉 <b>Our hats are back in stock.</b> <strong>Sauna hats are arriving in January, not before Christmas.</strong><br><b>Who makes our hats?</b> They're handmade, but not by us at home. We work with suppliers from around the world, including some makers here in Canada.</div>
     <div class="grid">
+      <div class="card" data-product="noggin" id="nordic-noggin">
+        <div class="thumb"><span class="badge best">New · Made in Canada 🍁</span><img src="img/nordic-noggin-glacier.jpg" alt="Nordic Noggin Classic wool felt sauna hat" width="757" height="1000"></div>
+        <div class="card-body">
+          <h3>Nordic Noggin Classic</h3>
+          <p class="desc">Cut, shaped and stitched by hand in Vancouver, BC by Nordic Noggin, from 3&nbsp;mm 100% wool felt. A clean, close-fitting hat with a folded brim, in ten colours.</p>
+          <div class="swatches" style="flex-wrap:wrap">
+            <button class="swatch on" style="background:#7f9fcf" data-name="Glacier" data-img="img/nordic-noggin-glacier.jpg" aria-label="Glacier" title="Glacier"></button>
+            <button class="swatch" style="background:#ddd2c0" data-name="Warm Wool" data-img="img/nordic-noggin-warm-wool.jpg" aria-label="Warm Wool" title="Warm Wool"></button>
+            <button class="swatch" style="background:#7a5c50" data-name="Cedar" data-img="img/nordic-noggin-cedar.jpg" aria-label="Cedar" title="Cedar"></button>
+            <button class="swatch" style="background:#c3b545" data-name="Nordic Moss" data-img="img/nordic-noggin-nordic-moss.jpg" aria-label="Nordic Moss" title="Nordic Moss"></button>
+            <button class="swatch" style="background:#2a2a2c" data-name="Midnight Black" data-img="img/nordic-noggin-midnight-black.jpg" aria-label="Midnight Black" title="Midnight Black"></button>
+            <button class="swatch" style="background:#55555a" data-name="Stone" data-img="img/nordic-noggin-stone.jpg" aria-label="Stone" title="Stone"></button>
+            <button class="swatch" style="background:#b32428" data-name="Cranberry" data-img="img/nordic-noggin-cranberry.jpg" aria-label="Cranberry" title="Cranberry"></button>
+            <button class="swatch" style="background:#ec8712" data-name="Pumpkin Spice" data-img="img/nordic-noggin-pumpkin-spice.jpg" aria-label="Pumpkin Spice" title="Pumpkin Spice"></button>
+            <button class="swatch" style="background:#4d3322" data-name="Espresso" data-img="img/nordic-noggin-espresso.jpg" aria-label="Espresso" title="Espresso"></button>
+            <button class="swatch" style="background:#125c43" data-name="Forest Fir" data-img="img/nordic-noggin-forest-fir.jpg" aria-label="Forest Fir" title="Forest Fir"></button>
+          </div>
+          <label class="size-pick">Size <select data-size-for="noggin" aria-label="Nordic Noggin size"><option value="S">S (52–56 cm)</option><option value="M" selected>M (57–61 cm)</option><option value="L">L (62–66 cm)</option></select></label>
+          <div class="price">$100.00 CAD <span style="font-size:.8rem;color:#8d8271;font-weight:400">· <span data-color-for="noggin">Glacier</span></span></div>
+          <div class="ship-note">+ $19.99 shipping per hat (not part of free shipping over $75)<br>Made to order</div>
+          <button class="btn" onclick="buy('noggin')">Add to Cart</button>
+        </div>
+      </div>
+      <div class="card" data-product="noggin-patchwork" id="patchwork-noggin">
+        <div class="thumb"><span class="badge">Sold out · more coming</span><img src="img/nordic-noggin-patchwork-1.jpg" alt="Nordic Noggin Patchwork wool felt sauna hat in blue, yellow, brown, pink and black panels" width="795" height="1000"></div>
+        <div class="card-body">
+          <h3>Nordic Noggin Patchwork</h3>
+          <p class="desc">One of a kind. Pieced together by hand in Vancouver, BC from leftover wool felt, so no two are alike. Made in small numbers and sold out right now. Want the next one? Let us know.</p>
+          <div class="swatches">
+            <button class="swatch on" style="background:#6f9bd8" data-img="img/nordic-noggin-patchwork-1.jpg" aria-label="Photo 1"></button>
+            <button class="swatch" style="background:#b5283f" data-img="img/nordic-noggin-patchwork-2.jpg" aria-label="Photo 2"></button>
+          </div>
+          <div class="price">$115.00 CAD</div>
+          <div class="ship-note">+ $19.99 shipping · sizes S, M and L</div>
+          <a class="btn ghost" href="mailto:saunahatscanada@gmail.com?subject=Patchwork%20Noggin%20-%20let%20me%20know&body=Hi!%20Please%20let%20me%20know%20when%20the%20Patchwork%20Noggin%20is%20available.%0A%0AMy%20size%20(S%2C%20M%20or%20L)%3A%20">Tell Me When It's Back</a>
+        </div>
+      </div>
       <div class="card" data-product="bucket">
         <div class="thumb"><span class="badge best">Classic</span><img src="img/free-sauna-hat.jpg" alt="Grey wool bucket sauna hat with SAUNA patch"></div>
         <div class="card-body">
@@ -107,43 +144,6 @@
           <div class="price">$39.99 CAD <span style="font-size:.8rem;color:#8d8271;font-weight:400">· <span data-color-for="merino">Moss</span></span></div>
           <div class="ship-note">+ $19.99 shipping · free on orders over $75</div>
           <button class="btn" onclick="buy('merino')">Add to Cart</button>
-        </div>
-      </div>
-      <div class="card" data-product="noggin" id="nordic-noggin">
-        <div class="thumb"><span class="badge best">Made in Canada 🍁</span><img src="img/nordic-noggin-glacier.jpg" alt="Nordic Noggin Classic wool felt sauna hat" width="757" height="1000"></div>
-        <div class="card-body">
-          <h3>Nordic Noggin Classic</h3>
-          <p class="desc">Cut, shaped and stitched by hand in Vancouver, BC by Nordic Noggin, from 3&nbsp;mm 100% wool felt. A clean, close-fitting hat with a folded brim, in ten colours.</p>
-          <div class="swatches" style="flex-wrap:wrap">
-            <button class="swatch on" style="background:#7f9fcf" data-name="Glacier" data-img="img/nordic-noggin-glacier.jpg" aria-label="Glacier" title="Glacier"></button>
-            <button class="swatch" style="background:#ddd2c0" data-name="Warm Wool" data-img="img/nordic-noggin-warm-wool.jpg" aria-label="Warm Wool" title="Warm Wool"></button>
-            <button class="swatch" style="background:#7a5c50" data-name="Cedar" data-img="img/nordic-noggin-cedar.jpg" aria-label="Cedar" title="Cedar"></button>
-            <button class="swatch" style="background:#c3b545" data-name="Nordic Moss" data-img="img/nordic-noggin-nordic-moss.jpg" aria-label="Nordic Moss" title="Nordic Moss"></button>
-            <button class="swatch" style="background:#2a2a2c" data-name="Midnight Black" data-img="img/nordic-noggin-midnight-black.jpg" aria-label="Midnight Black" title="Midnight Black"></button>
-            <button class="swatch" style="background:#55555a" data-name="Stone" data-img="img/nordic-noggin-stone.jpg" aria-label="Stone" title="Stone"></button>
-            <button class="swatch" style="background:#b32428" data-name="Cranberry" data-img="img/nordic-noggin-cranberry.jpg" aria-label="Cranberry" title="Cranberry"></button>
-            <button class="swatch" style="background:#ec8712" data-name="Pumpkin Spice" data-img="img/nordic-noggin-pumpkin-spice.jpg" aria-label="Pumpkin Spice" title="Pumpkin Spice"></button>
-            <button class="swatch" style="background:#4d3322" data-name="Espresso" data-img="img/nordic-noggin-espresso.jpg" aria-label="Espresso" title="Espresso"></button>
-            <button class="swatch" style="background:#125c43" data-name="Forest Fir" data-img="img/nordic-noggin-forest-fir.jpg" aria-label="Forest Fir" title="Forest Fir"></button>
-          </div>
-          <label class="size-pick">Size <select data-size-for="noggin" aria-label="Nordic Noggin size"><option value="S">S (52–56 cm)</option><option value="M" selected>M (57–61 cm)</option><option value="L">L (62–66 cm)</option></select></label>
-          <div class="price">$100.00 CAD <span style="font-size:.8rem;color:#8d8271;font-weight:400">· <span data-color-for="noggin">Glacier</span></span></div>
-          <div class="ship-note">+ $19.99 shipping per hat (not part of free shipping over $75)<br>Made to order</div>
-          <button class="btn" onclick="buy('noggin')">Add to Cart</button>
-        </div>
-      </div>
-      <div class="card" data-product="noggin-patchwork" id="patchwork-noggin">
-        <div class="thumb"><span class="badge">Sold out · more coming</span><img src="img/nordic-noggin-patchwork-1.jpg" alt="Nordic Noggin Patchwork wool felt sauna hat in blue, yellow, brown, pink and black panels" width="795" height="1000"></div>
-        <div class="card-body">
-          <h3>Nordic Noggin Patchwork</h3>
-          <p class="desc">One of a kind. Pieced together by hand in Vancouver, BC from leftover wool felt, so no two are alike. Made in small numbers and sold out right now. Want the next one? Let us know.</p>
-          <div class="swatches">
-            <button class="swatch on" style="background:#6f9bd8" data-img="img/nordic-noggin-patchwork-1.jpg" aria-label="Photo 1"></button>
-            <button class="swatch" style="background:#b5283f" data-img="img/nordic-noggin-patchwork-2.jpg" aria-label="Photo 2"></button>
-          </div>
-          <div class="price">$115.00 CAD</div>
-          <div class="ship-note">+ $19.99 shipping · sizes S, M and L</div>
-          <a class="btn ghost" href="mailto:saunahatscanada@gmail.com?subject=Patchwork%20Noggin%20-%20let%20me%20know&body=Hi!%20Please%20let%20me%20know%20when%20the%20Patchwork%20Noggin%20is%20available.%0A%0AMy%20size%20(S%2C%20M%20or%20L)%3A%20">Tell Me When It's Back</a>
         </div>
       </div>
       <div class="card" data-product="custom">

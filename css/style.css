@@ -323,3 +323,5 @@ footer a:hover { color: var(--wood); }
 .size-pick { font-size: .85rem; color: var(--char-soft); margin-bottom: 12px; }
 .size-pick select { margin-left: 6px; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(43,36,25,.2); background: #fff; font: 500 .85rem var(--font-body); }
 #nordic-noggin { scroll-margin-top: 80px; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+#shop-noggin, #patchwork-noggin { scroll-margin-top: 90px; }
