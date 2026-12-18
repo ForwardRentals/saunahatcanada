@@ -325,3 +325,6 @@ footer a:hover { color: var(--wood); }
 #nordic-noggin { scroll-margin-top: 80px; }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 #shop-noggin, #patchwork-noggin { scroll-margin-top: 90px; }
+.photo-note { font-size: .72rem; color: #8d8271; font-style: italic; margin: 0; padding: 8px 18px 0; line-height: 1.35; }
+.fr-img .photo-note { padding: 8px 2px 0; }
+.xmas-hero .free-hat .photo-note, .xmas-hero.home-xmas .free-hat .photo-note { color: #8d8271; margin: 0; font-size: .72rem; opacity: 1; }
